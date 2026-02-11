@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 230 25% 3%;
+    --foreground: 220 15% 90%;
+
+    --card: 230 20% 7%;
+    --card-foreground: 220 15% 90%;
+
+    --popover: 230 20% 7%;
+    --popover-foreground: 220 15% 90%;
+
+    --primary: 28 85% 55%;
+    --primary-foreground: 230 25% 3%;
+
+    --secondary: 230 15% 12%;
+    --secondary-foreground: 220 10% 70%;
+
+    --muted: 230 15% 10%;
+    --muted-foreground: 225 10% 45%;
+
+    --accent: 28 85% 55%;
+    --accent-foreground: 230 25% 3%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 230 15% 12%;
+    --input: 230 15% 12%;
+    --ring: 28 85% 55%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 230 25% 5%;
+    --sidebar-foreground: 220 15% 90%;
+    --sidebar-primary: 28 85% 55%;
+    --sidebar-primary-foreground: 230 25% 3%;
+    --sidebar-accent: 230 15% 12%;
+    --sidebar-accent-foreground: 220 15% 90%;
+    --sidebar-border: 230 15% 12%;
+    --sidebar-ring: 28 85% 55%;
+
+    --glow-primary: 28 85% 55%;
+    --gradient-start: 28 85% 55%;
+    --gradient-end: 270 60% 50%;
+    --nebula-blue: 220 70% 40%;
+    --nebula-purple: 270 60% 35%;
+    --nebula-orange: 25 90% 45%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: hsl(28 85% 55% / 0.3);
+    color: hsl(220 15% 95%);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  .glass {
+    @apply backdrop-blur-2xl;
+    background: hsl(var(--background) / 0.6);
+    border-bottom: 1px solid hsl(var(--border) / 0.2);
+  }
+
+  .glass-card {
+    @apply backdrop-blur-xl rounded-2xl;
+    background: hsl(var(--card) / 0.4);
+    border: 1px solid hsl(var(--border) / 0.15);
+  }
+
+  .glow-text {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--primary)), hsl(var(--primary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-border {
+    box-shadow: 0 0 20px hsl(var(--glow-primary) / 0.15),
+                0 0 40px hsl(var(--glow-primary) / 0.05);
+  }
+
+  .glow-hover {
+    @apply transition-all duration-500;
+  }
+  .glow-hover:hover {
+    box-shadow: 0 0 30px hsl(var(--glow-primary) / 0.12),
+                0 8px 32px hsl(0 0% 0% / 0.6);
+    border-color: hsl(var(--primary) / 0.2);
+  }
+
+  .noise-bg {
+    position: relative;
+  }
+  .noise-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--primary)));
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .space-gradient-bg {
+    background:
+      radial-gradient(ellipse at 20% 20%, hsl(var(--nebula-purple) / 0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 10%, hsl(var(--nebula-blue) / 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, hsl(var(--nebula-orange) / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 90%, hsl(var(--nebula-blue) / 0.06) 0%, transparent 40%),
+      hsl(var(--background));
+  }
+
+  .section-gradient {
+    background:
+      radial-gradient(ellipse at 50% 0%, hsl(var(--nebula-purple) / 0.06) 0%, transparent 60%),
+      hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
